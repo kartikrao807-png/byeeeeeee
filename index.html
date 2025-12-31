@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Just Read Once ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  overflow:hidden;
+}
+
+.container{
+  text-align:center;
+  padding:30px;
+  color:white;
+}
+
+.line{
+  font-size:1.8rem;
+  opacity:0;
+  animation: fadeIn 1.5s forwards;
+  margin-bottom:20px;
+}
+
+@keyframes fadeIn{
+  from{
+    opacity:0;
+    transform:translateY(20px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.heart{
+  font-size:3rem;
+  animation: beat 1s infinite;
+}
+
+@keyframes beat{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.3);}
+  100%{transform:scale(1);}
+}
+
+button{
+  padding:12px 25px;
+  border:none;
+  border-radius:25px;
+  font-size:1rem;
+  cursor:pointer;
+  background:white;
+  color:#ff4d6d;
+  margin-top:20px;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container" id="box"></div>
+
+<script>
+const lines = [
+  "Hey… 👀",
+  "I know you might be angry 😔",
+  "But trust me…",
+  "I never wanted to hurt you 💔",
+  "Sometimes words fail…",
+  "But feelings don’t ❤️",
+  "If you reached till here…",
+  "It means you still care 🥺",
+  "And that means everything to me",
+  "I’m really sorry…",
+  "❤️"
+];
+
+let i = 0;
+const box = document.getElementById("box");
+
+function showLine(){
+  if(i < lines.length){
+    const div = document.createElement("div");
+    div.className = "line";
+    div.innerHTML = lines[i];
+    div.style.animationDelay = "0s";
+    box.appendChild(div);
+    i++;
+    setTimeout(showLine, 1600);
+  }
+  else{
+    setTimeout(showEnd,1500);
+  }
+}
+
+function showEnd(){
+  box.innerHTML = `
+    <div class="heart">❤️</div>
+    <h2 style="margin-top:20px;">Still here?</h2>
+    <button onclick="final()">Click once</button>
+  `;
+}
+
+function final(){
+  box.innerHTML = `
+    <h1>Thank you for staying 🥹❤️</h1>
+    <p style="margin-top:15px;">No matter what…<br>I’m always here.</p>
+  `;
+}
+
+showLine();
+</script>
+
+</body>
+</html>
